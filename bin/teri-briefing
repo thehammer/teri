@@ -154,6 +154,13 @@ ${in_progress_titles}"
   local ts; ts="$(TZ="${TERI_TIMEZONE:-America/New_York}" date +"%A, %B %-d")"
   md="## Teri — Morning briefing, ${ts}"$'\n\n'
 
+  # Plans section (Lambert board); never fails or stalls the briefing
+  local plans_json plans_md
+  plans_json="$(timeout 5 "${TERI_NOSTROMO_BIN:-nostromo}" lambert list --json 2>/dev/null || true)"
+  plans_md="$(printf '%s' "$plans_json" | python3 "${TERI_REPO_ROOT}/lib/plans_section.py" 2>/dev/null \
+    || echo "Plans: Lambert could not be reached.")"
+  md+="${plans_md}"$'\n\n'
+
   # Calendar section
   md+="### Today"$'\n'
   local cal_events
@@ -394,7 +401,24 @@ case "$KIND" in
 
     touch "$(teri_home)/state/last-briefing"
 
-    [[ $JSON_MODE -eq 1 ]] && echo '{"kind":"morning","ok":true}' || echo "$md"
+    if [[ $JSON_MODE -eq 1 ]]; then
+      printf '%s\n' "$md" | python3 -c '
+import json, sys
+lines = sys.stdin.read().split("\n")
+plans = []
+if "### Plans" in lines:
+    for l in lines[lines.index("### Plans") + 1:]:
+        if l.startswith("### "):
+            break
+        plans.append(l)
+elif any(l.startswith("Plans: ") for l in lines):
+    plans = [l for l in lines if l.startswith("Plans: ")]
+while plans and not plans[-1]:
+    plans.pop()
+print(json.dumps({"kind": "morning", "ok": True, "plans": plans}))'
+    else
+      echo "$md"
+    fi
     ;;
   eod)
     render_eod

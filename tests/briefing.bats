@@ -134,3 +134,119 @@ teardown() {
   [ "$status" -eq 0 ]
   [[ "$output" == *"Yesterday"* ]]
 }
+
+# ---------------------------------------------------------------------------
+# Plans section (Lambert board)
+# ---------------------------------------------------------------------------
+# Writes a fake `nostromo` that cats a fixture (or fails) and points
+# TERI_NOSTROMO_BIN at it.
+fake_nostromo() {
+  local fixture="${1:-}"
+  local bin="${TERI_DATA_HOME}/fake-nostromo"
+  if [[ -n "$fixture" ]]; then
+    printf '#!/usr/bin/env bash\ncat "%s"\n' "${TERI_REPO_ROOT}/tests/fixtures/plans/${fixture}.json" >"$bin"
+  else
+    printf '#!/usr/bin/env bash\necho "daemon unreachable" >&2\nexit 3\n' >"$bin"
+  fi
+  chmod +x "$bin"
+  export TERI_NOSTROMO_BIN="$bin"
+}
+
+@test "plans: section directly follows the title and precedes ### Today" {
+  fake_nostromo groups
+  run --separate-stderr teri-briefing --force
+  [ "$status" -eq 0 ]
+  title_line="$(echo "$output" | grep -n '^## Teri — Morning briefing' | cut -d: -f1)"
+  [ "$(echo "$output" | sed -n "$((title_line + 2))p")" = "### Plans" ]
+  [[ "$output" == *"### Plans"*"### Today"* ]]
+}
+
+@test "plans: groups render in order with rows" {
+  fake_nostromo groups
+  run --separate-stderr teri-briefing --force
+  plans="$(echo "$output" | sed -n '/^### Plans/,/^### Today/p')"
+  b="$(echo "$plans" | grep -n 'Blocked on you' | cut -d: -f1)"
+  n="$(echo "$plans" | grep -n 'Needs a look' | cut -d: -f1)"
+  f="$(echo "$plans" | grep -n 'In flight' | cut -d: -f1)"
+  [ "$b" -lt "$n" ] && [ "$n" -lt "$f" ]
+  [[ "$plans" == *"- Watch: Phone or daemon?"* ]]
+  [[ "$plans" == *"- Bare blocked: a decision waits on you"* ]]
+  [[ "$plans" == *"- Failing: a task failed"* ]]
+  [[ "$plans" == *"- Moving 9/14, 1 running, 2 ready"* ]]
+  [[ "$plans" == *"- Null progress 1 ready"* ]]
+}
+
+@test "plans: each attention reason renders in its words" {
+  fake_nostromo reasons
+  run --separate-stderr teri-briefing --force
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"a task failed"* ]]
+  [[ "$output" == *"a job is waiting on you"* ]]
+  [[ "$output" == *"two tasks collide, unresolved"* ]]
+  [[ "$output" == *"an approach it relied on changed"* ]]
+  [[ "$output" == *"quiet for "*" days"* ]]
+  [[ "$output" == *"its status disagrees with its jobs"* ]]
+  [[ "$output" == *"everything merged: mark done?"* ]]
+  [[ "$output" == *"the framer made a choice for you to review"* ]]
+  [[ "$output" == *"its PRD changed since it was framed"* ]]
+}
+
+@test "plans_section.py: stale uses days from --now" {
+  run python3 "${TERI_REPO_ROOT}/lib/plans_section.py" --now 2026-12-25T08:00:00-06:00 \
+    <"${TERI_REPO_ROOT}/tests/fixtures/plans/reasons.json"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"R4: quiet for 5 days"* ]]
+}
+
+@test "plans: capped at 10 rows with the right overflow count" {
+  fake_nostromo many
+  run --separate-stderr teri-briefing --force
+  plans="$(echo "$output" | sed -n '/^### Plans/,/^### Today/p')"
+  [ "$(echo "$plans" | grep -c '^- ')" -eq 10 ]
+  [[ "$plans" == *"and 4 more in flight"* ]]
+}
+
+@test "plans: no roots says Nothing in flight and unregistered count closes the section" {
+  fake_nostromo empty
+  run --separate-stderr teri-briefing --force
+  [[ "$output" == *"Nothing in flight"* ]]
+  [[ "$output" == *"2 PRDs are not yet Lambert nodes"*"### Today"* ]]
+}
+
+@test "plans: nostromo failing yields one line and other sections render" {
+  fake_nostromo
+  run --separate-stderr teri-briefing --force
+  [ "$status" -eq 0 ]
+  [ "$(echo "$output" | grep -c 'Plans: Lambert could not be reached.')" -eq 1 ]
+  [[ "$output" != *"### Plans"* ]]
+  [[ "$output" == *"### Today"* ]]
+  [[ "$output" == *"### Sentry"* ]]
+}
+
+@test "plans: missing nostromo binary yields the failure line" {
+  export TERI_NOSTROMO_BIN="${TERI_DATA_HOME}/does-not-exist"
+  run --separate-stderr teri-briefing --force
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Plans: Lambert could not be reached."* ]]
+  [[ "$output" == *"### Today"* ]]
+}
+
+@test "plans: invalid JSON yields the failure line" {
+  printf '#!/usr/bin/env bash\necho "not json"\n' >"${TERI_DATA_HOME}/bad"; chmod +x "${TERI_DATA_HOME}/bad"
+  export TERI_NOSTROMO_BIN="${TERI_DATA_HOME}/bad"
+  run --separate-stderr teri-briefing --force
+  [[ "$output" == *"Plans: Lambert could not be reached."* ]]
+  [[ "$output" == *"### Today"* ]]
+}
+
+@test "plans: --json carries plans lines" {
+  fake_nostromo groups
+  run --separate-stderr teri-briefing --force --json
+  [ "$status" -eq 0 ]
+  echo "$output" | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+assert d['kind']=='morning' and d['ok'] is True
+assert any('Watch: Phone or daemon?' in l for l in d['plans']), d['plans']
+"
+}
