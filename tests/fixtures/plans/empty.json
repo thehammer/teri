@@ -1,0 +1,14 @@
+{
+ "as_of": "2026-12-25T08:00:00-06:00",
+ "nodes": [],
+ "unregistered": [
+  {
+   "path": "docs/prds/a.md",
+   "reason": "no frontmatter"
+  },
+  {
+   "path": "docs/prds/b.md",
+   "reason": "no frontmatter"
+  }
+ ]
+}

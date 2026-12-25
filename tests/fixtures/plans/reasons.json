@@ -1,0 +1,258 @@
+{
+ "as_of": "2026-12-25T08:00:00-06:00",
+ "nodes": [
+  {
+   "node_id": "n0",
+   "title": "R0",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "job_failed"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n1",
+   "title": "R1",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "job_awaiting"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n2",
+   "title": "R2",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "unresolved_conflict"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n3",
+   "title": "R3",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "approach_changed_upstream"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n4",
+   "title": "R4",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": "2026-12-20T08:00:00-06:00"
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "stale"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n5",
+   "title": "R5",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "status_drift"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n6",
+   "title": "R6",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "ready_to_ship"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n7",
+   "title": "R7",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "auto_decided"
+   ],
+   "problems": []
+  },
+  {
+   "node_id": "n8",
+   "title": "R8",
+   "grain": "goal",
+   "status": "in-progress",
+   "priority": "high",
+   "tags": [],
+   "path": "x",
+   "progress": null,
+   "first_try": {
+    "tasks_run": 0,
+    "succeeded_first_try": 0
+   },
+   "activity": {
+    "jobs_active": 0,
+    "jobs_awaiting": 0,
+    "jobs_failed": 0,
+    "prs_open": 0,
+    "prs_merged": 0,
+    "last_activity_at": null
+   },
+   "ready_tasks": 0,
+   "operator_question": null,
+   "attention": [
+    "epoch_superseded"
+   ],
+   "problems": []
+  }
+ ],
+ "unregistered": []
+}

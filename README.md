@@ -47,6 +47,10 @@ teri-todo from-jira PROJ-123
 # Manual briefing
 teri-briefing --force
 
+# The briefing opens with a Plans section (Lambert board: blocked on you, needs a look, in flight).
+# It needs `nostromo lambert list --json` (override the binary with TERI_NOSTROMO_BIN);
+# if that fails, the section is one line and the rest of the briefing renders.
+
 # Refresh data cache. One line per source: ok / empty / FAILED (reason).
 # Exits 1 if any source failed (PARTIAL or FAILED summary); never a silent success.
 teri-cache-refresh all
